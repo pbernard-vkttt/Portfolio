@@ -265,6 +265,7 @@ export const stack = {
         "Node.js",
         "Django",
         "Flask",
+        "RESTful APIs",
         "PostgreSQL",
         "Redis",
         "RabbitMQ",
@@ -286,6 +287,7 @@ export const stack = {
       items: [
         "Docker",
         "Linux",
+        "Git",
         "Cloudflare",
         "Azure",
         "Azure DevOps",
