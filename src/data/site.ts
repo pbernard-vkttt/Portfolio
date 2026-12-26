@@ -34,7 +34,7 @@ export const about = {
   heading: "About",
   body: [
     "I'm a DevOps engineer and software developer in Trinidad & Tobago, with 7+ years of experience designing, automating and operating production systems across retail, distribution, IoT and SaaS.",
-    "I've led and contributed to projects that span hardware integration, backend services, cloud infrastructure and data pipelines. One is an RFID control platform that supports up to 16 antennas and handles more than 900 tag reads a second. Another is a modular fuel and retail system covering retail, wholesale, delivery, compliance and dealer management.",
+    "I've led and contributed to projects that bring hardware, software, cloud and data together. One is a hardware integration platform built on RFID technology. I designed and built both the hardware and the software, and integrated them into one system the business can monitor and manage. Another is a modular fuel and retail management system covering retail, wholesale, delivery, compliance and stakeholder management.",
     "I'm most effective where DevOps, software, automation and data meet, on systems that need to be reliable and built around how a business really operates.",
   ],
 } as const;
@@ -65,7 +65,7 @@ export const work = {
   company: {
     title: "Vulkan Technologies",
     logo: "vulkan" as LogoKey,
-    description: "My software company. I design, build and run its products.",
+    description: "My software company. I build systems for clients, and run our own products.",
     projects: [
       {
         title: "Konvelo",
@@ -102,7 +102,7 @@ export const work = {
     projects: [
       {
         title: "ConcordeApp",
-        // Add url: "https://..." to show its link.
+        url: "https://www.concordeapp.com/",
         logo: "concorde",
         logoFill: true,
         description:
@@ -111,11 +111,11 @@ export const work = {
       },
       {
         title: "AppDoctor",
-        url: "https://app.app-doctor.io",
+        url: "https://app-doctor.io/",
         logo: "appdoctor",
         logoFill: true,
         description:
-          "App health and crash reporting. I support the product architecture and data integrations.",
+          "Intelligent app management for businesses. It simplifies how teams look after their apps, from app health and crash reports to performance insights. I support the product architecture and data integrations.",
         stack: ["Spring Boot", "Angular", "Firebase"],
       },
     ] as Project[],
@@ -170,7 +170,8 @@ export const experience = {
       roles: [
         {
           title: "Founder and engineer",
-          body: "I set the product direction, design the architecture, and build and run Konvelo and IslandKit.",
+          period: "Jun 2019 to present",
+          body: "I help businesses replace manual work and disconnected tools with software that fits how they operate. I work with clients from the first conversation through design, delivery and support, and lead the company's own products.",
         },
       ],
     },
@@ -195,17 +196,7 @@ export const experience = {
         {
           title: "Project Support (contract)",
           period: "Aug 2020 to Jan 2021",
-          body: "I built the company's human resource and payroll solution.",
-        },
-      ],
-    },
-    {
-      company: "Freelance",
-      roles: [
-        {
-          title: "Full Stack Engineer",
-          period: "Jun 2019 to present",
-          body: "I build SaaS products and backend applications.",
+          body: "I worked on developing the company's human resource management software.",
         },
       ],
     },
@@ -228,7 +219,7 @@ export const experience = {
     },
     {
       title: "Retail and loyalty",
-      body: "RFID control and tag processing, customer accounts and loyalty platforms.",
+      body: "RFID hardware and software integration, customer accounts and loyalty platforms.",
     },
     {
       title: "Fuel operations",

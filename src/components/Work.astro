@@ -35,7 +35,7 @@ const { company, partners } = work;
                     href={project.url}
                     class="link inline-flex min-h-6 items-center text-[0.9375rem] sm:ml-auto"
                   >
-                    {new URL(project.url).hostname}
+                    {new URL(project.url).hostname.replace(/^www\./, "")}
                   </a>
                 )}
               </div>
@@ -84,7 +84,7 @@ const { company, partners } = work;
                   href={project.url}
                   class="link mt-3 inline-flex min-h-6 items-center text-[0.9375rem]"
                 >
-                  {new URL(project.url).hostname}
+                  {new URL(project.url).hostname.replace(/^www\./, "")}
                 </a>
               )}
             </article>
