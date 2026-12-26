@@ -249,9 +249,10 @@ export const stack = {
       items: [
         "Java",
         "Python",
-        "TypeScript",
-        "PHP",
         "Rust",
+        "JavaScript",
+        "TypeScript",
+        "Kotlin",
         "Dart",
         "SQL",
         "HTML",
