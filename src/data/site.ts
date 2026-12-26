@@ -305,13 +305,14 @@ export const stack = {
       name: "AI",
       items: [
         "Claude Code",
-        "OpenAI API",
+        "Codex",
         "AI agents",
         "Agent skills",
         "MCP development",
         "Tool calling",
         "RAG",
         "Vector search",
+        "Computer vision",
       ],
     },
     {
