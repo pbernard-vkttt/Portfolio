@@ -323,7 +323,7 @@ export const stack = {
         "Power Platform",
         "Odoo",
         "WordPress",
-        "WhatsApp Business",
+        "Meta",
         "Firebase",
         "Google Play",
         "GitHub",
