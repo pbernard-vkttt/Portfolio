@@ -35,8 +35,7 @@ export const about = {
   body: [
     "I'm a DevOps engineer and software developer in Trinidad & Tobago, with 7+ years of experience designing, automating and operating production systems across retail, distribution, IoT and SaaS.",
     "I've led and contributed to projects that bring hardware, software, cloud and data together. One is a hardware integration platform built on RFID technology. I designed and built both the hardware and the software, and integrated them into one system the business can monitor and manage. Another is a modular fuel and retail management system covering retail, wholesale, delivery, compliance and stakeholder management.",
-    "AI is part of what I build and how I work. I develop AI agents and LLM features that answer customers, summarize information and take on routine tasks. I also use AI-assisted development to deliver faster, while staying responsible for the design and quality.",
-    "I'm most effective where DevOps, software, AI, automation and data meet, on systems that need to be reliable and built around how a business really operates.",
+    "I'm most effective where DevOps, software, AI, automation and data meet, on systems that need to be reliable and built around how a business really operates. I use AI throughout my work, from planning and coding to testing and deployment. I set the direction, review the output and own the result.",
   ],
 } as const;
 
@@ -272,7 +271,20 @@ export const stack = {
         "GitHub",
       ],
     },
-    { name: "AI", items: ["LLM APIs", "AI agents", "MCP", "RAG"] },
+    {
+      name: "AI",
+      items: [
+        "Claude Code",
+        "Claude API",
+        "OpenAI API",
+        "AI agents",
+        "Agent skills",
+        "MCP",
+        "Tool calling",
+        "RAG",
+        "Vector search",
+      ],
+    },
     {
       name: "Platforms",
       items: ["WhatsApp Business", "Firebase", "Google Play", "Odoo", "Power BI"],
