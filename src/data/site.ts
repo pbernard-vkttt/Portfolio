@@ -252,7 +252,6 @@ export const stack = {
         "Rust",
         "JavaScript",
         "TypeScript",
-        "Kotlin",
         "Dart",
         "SQL",
         "HTML",
