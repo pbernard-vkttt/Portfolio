@@ -277,6 +277,8 @@ export const stack = {
       items: [
         "Angular",
         "React",
+        "Svelte",
+        "Owl (Odoo)",
         "Astro.js",
         "Flutter",
         "Tailwind CSS",
