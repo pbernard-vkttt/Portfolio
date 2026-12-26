@@ -290,11 +290,11 @@ export const stack = {
         "Docker",
         "Linux",
         "Git",
-        "Cloudflare",
-        "Azure",
+        "CI/CD pipelines",
+        "GitHub Actions",
         "Azure DevOps",
+        "Cloudflare",
         "AWS",
-        "Google Cloud",
       ],
     },
     {
@@ -313,6 +313,8 @@ export const stack = {
     {
       name: "Platforms",
       items: [
+        "Azure",
+        "Google Cloud",
         "WhatsApp Business",
         "Firebase",
         "Google Play",
