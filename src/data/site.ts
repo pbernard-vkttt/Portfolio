@@ -22,6 +22,8 @@ export const nav = [
 ] as const;
 
 export const hero = {
+  /** The part of the headline shown in the accent colour. */
+  highlight: "business workflows",
   headline: "I build production-ready software systems for real business workflows.",
   copy: "Full-stack and DevOps engineer in Trinidad & Tobago. Founder of Vulkan Technologies, the company behind Konvelo and IslandKit.",
   primaryCta: { label: "See my work", href: "#work" },
@@ -31,8 +33,9 @@ export const hero = {
 export const about = {
   heading: "About",
   body: [
-    "I'm Paul Bernard, a software engineer and product builder based in Trinidad & Tobago. I build software that supports real operations: enterprise and ERP systems, retail and fuel technology, loyalty platforms and AI-powered communication tools.",
-    "I enjoy working where software meets the business. That means internal tools, customer-facing platforms, integrations and automation, along with the infrastructure that keeps them running.",
+    "I'm a DevOps engineer and software developer in Trinidad & Tobago, with 7+ years of experience designing, automating and operating production systems across retail, distribution, IoT and SaaS.",
+    "I've led and contributed to projects that span hardware integration, backend services, cloud infrastructure and data pipelines. One is an RFID control platform that supports up to 16 antennas and handles more than 900 tag reads a second. Another is a modular fuel and retail system covering retail, wholesale, delivery, compliance and dealer management.",
+    "I'm most effective where DevOps, software, automation and data meet, on systems that need to be reliable and built around how a business really operates.",
   ],
 } as const;
 
@@ -70,9 +73,17 @@ export const work = {
         status: "Live",
         url: "https://konvelo.io",
         description:
-          "A shared WhatsApp inbox for businesses. AI answers routine questions, and staff can take over any conversation.",
-        flow: ["WhatsApp", "Webhook", "RabbitMQ", "AI reply", "Staff handover"],
-        stack: ["Spring Boot", "Angular", "PostgreSQL", "RabbitMQ", "Docker"],
+          "An omnichannel customer communication platform for businesses. It brings conversations, customer profiles and follow-ups into one place, where AI answers from the company's own knowledge and staff can take over at any time. WhatsApp and web chat are live, with Instagram, Messenger, Telegram and email to follow.",
+        flow: ["Channels", "Queue", "AI reply", "Shared inbox", "Staff handover"],
+        stack: [
+          "Java",
+          "Spring Boot",
+          "Angular",
+          "PostgreSQL",
+          "Redis",
+          "RabbitMQ",
+          "Docker",
+        ],
       },
       {
         title: "IslandKit",
@@ -80,8 +91,8 @@ export const work = {
         status: "Launching soon",
         // Add url: "https://islandkit.blog" when the site opens.
         description:
-          "Practical guides for Caribbean life, each marked with the places it covers. A person approves every guide before it is published.",
-        flow: ["Research", "Draft", "Review", "Approve", "Publish"],
+          "A digital publisher for the Caribbean. It helps people with everyday questions about money, careers, business, education and travel, through free guides written for the islands they apply to.",
+        flow: ["Research", "Write", "Edit", "Publish"],
         stack: ["Spring Boot", "Angular SSR", "PostgreSQL", "Redis", "Docker"],
       },
     ] as Project[],
@@ -91,14 +102,16 @@ export const work = {
     projects: [
       {
         title: "ConcordeApp",
+        // Add url: "https://..." to show its link.
         logo: "concorde",
         logoFill: true,
         description:
-          "App platform. I plan the architecture and connect Firebase and Google Play data to its dashboards.",
-        stack: ["Spring Boot", "Angular", "Firebase"],
+          "An app that helps people get more from events: it records voice notes, summarizes them with AI and keeps track of contacts and follow-ups. I plan the architecture, and design and develop the mobile app, AI integration and backend.",
+        stack: ["Spring Boot", "Angular", "Flutter", "Firebase", "Python", "AI"],
       },
       {
         title: "AppDoctor",
+        url: "https://app.app-doctor.io",
         logo: "appdoctor",
         logoFill: true,
         description:
@@ -114,66 +127,99 @@ export const strengths = {
   items: [
     {
       title: "Backend systems",
-      body: "Spring Boot APIs, authentication, multi-tenancy, background jobs and integrations.",
+      body: "I design the core of a system so it handles real workloads, protects company data and can grow with the business.",
     },
     {
       title: "Frontend applications",
-      body: "Angular dashboards, onboarding flows, admin portals and responsive interfaces.",
+      body: "I turn complicated processes into clear screens that staff and customers can pick up quickly.",
     },
     {
       title: "DevOps and infrastructure",
-      body: "Docker, CI/CD, cloud and VPS deployments, PostgreSQL, monitoring and troubleshooting.",
+      body: "I take software from development to production, keep it available, and find and fix problems when they come up.",
     },
     {
       title: "AI and automation",
-      body: "LLM integrations, customer communication tools, agents and workflow automation.",
+      body: "I find the repetitive work that slows a team down and automate it, while people keep control of the decisions.",
     },
     {
       title: "Business systems",
-      body: "ERP workflows, approvals, inventory, reporting and RFID-enabled operations.",
+      body: "I learn how departments work, then connect their purchasing, stock, sales and reporting so everyone works from the same information.",
     },
     {
       title: "Product thinking",
-      body: "MVP planning, technical architecture and SaaS design, from idea to deployment.",
+      body: "I take an idea from first plan to working product, and put the effort where customers and the business need it most.",
     },
   ],
 } as const;
 
-export interface Job {
-  title: string;
+export interface Employer {
   company: string;
-  /** For example "2022 to present". Hidden until it is set. */
-  period?: string;
-  body: string;
+  roles: {
+    title: string;
+    /** Hidden until it is set. */
+    period?: string;
+    body: string;
+  }[];
 }
 
 export const experience = {
   heading: "Experience",
-  jobs: [
+  employers: [
     {
-      title: "Founder and engineer",
       company: "Vulkan Technologies",
-      body: "I set the product direction, design the architecture, and build and run Konvelo and IslandKit.",
+      roles: [
+        {
+          title: "Founder and engineer",
+          body: "I set the product direction, design the architecture, and build and run Konvelo and IslandKit.",
+        },
+      ],
     },
     {
-      title: "DevOps Engineer",
-      company: "Unipet",
-      period: "Dec 2023 to present",
-      body: "I design, build and roll out the company's software and hardware solutions, including its private Odoo modules, integrations and infrastructure.",
+      company: "Unipet Group",
+      roles: [
+        {
+          title: "DevOps Engineer",
+          period: "Jun 2024 to present",
+          body: "I design, build and roll out the company's software and hardware solutions, including its private Odoo modules, integrations and infrastructure.",
+        },
+        {
+          title: "Junior Developer of Operations Engineer",
+          period: "Jun 2023 to Jun 2024",
+          body: "I developed low-code applications and automation for the company's operations.",
+        },
+        {
+          title: "Junior Business Delivery Engineer",
+          period: "Jan 2021 to Jun 2023",
+          body: "I supported the digital transformation of departmental processes, with business applications and Power BI dashboards.",
+        },
+        {
+          title: "Project Support (contract)",
+          period: "Aug 2020 to Jan 2021",
+          body: "I built the company's human resource and payroll solution.",
+        },
+      ],
     },
     {
-      title: "Junior Business Delivery Engineer",
-      company: "Unipet",
-      period: "Dec 2021 to 2023",
-      body: "I built and maintained business applications, and Power BI dashboards for company data.",
+      company: "Freelance",
+      roles: [
+        {
+          title: "Full Stack Engineer",
+          period: "Jun 2019 to present",
+          body: "I build SaaS products and backend applications.",
+        },
+      ],
     },
     {
-      title: "Freelance project support",
-      company: "Unipet",
-      period: "Dec 2019 to Aug 2020",
-      body: "I built the company's human resource and payroll solution.",
+      company: "South Caribbean Conference",
+      roles: [
+        {
+          title: "Administrative Assistant",
+          period: "Apr 2018 to May 2019",
+          body: "I prepared reports and correspondence, and managed the website.",
+        },
+      ],
     },
-  ] as Job[],
+  ] as Employer[],
   areasHeading: "Systems I've worked on",
   areas: [
     {
@@ -182,11 +228,15 @@ export const experience = {
     },
     {
       title: "Retail and loyalty",
-      body: "RFID-enabled systems, customer accounts and loyalty platforms.",
+      body: "RFID control and tag processing, customer accounts and loyalty platforms.",
     },
     {
       title: "Fuel operations",
       body: "Dispatch, delivery, invoicing, reconciliation and inventory.",
+    },
+    {
+      title: "Data and automation",
+      body: "Azure Data Factory pipelines, Power Apps, Power Automate and Power BI.",
     },
     {
       title: "Infrastructure",
@@ -200,12 +250,31 @@ export const stack = {
   groups: [
     {
       name: "Backend",
-      items: ["Java", "Spring Boot", "Python", "PostgreSQL", "Redis", "RabbitMQ"],
+      items: [
+        "Java",
+        "Spring Boot",
+        "Python",
+        "Rust",
+        "PostgreSQL",
+        "Redis",
+        "RabbitMQ",
+        "AI and MCP",
+      ],
     },
-    { name: "Frontend", items: ["TypeScript", "Angular", "HTML", "CSS"] },
+    { name: "Frontend", items: ["TypeScript", "Angular", "Astro.js", "HTML", "CSS", "Flutter", "Dart"] },
     {
       name: "Infrastructure",
-      items: ["Docker", "Linux", "Nginx", "Cloudflare", "Azure", "Azure DevOps"],
+      items: [
+        "Docker",
+        "Linux",
+        "Nginx",
+        "Cloudflare",
+        "Azure",
+        "Azure DevOps",
+        "AWS",
+        "Google Cloud",
+        "GitHub",
+      ],
     },
     {
       name: "Platforms",
@@ -219,9 +288,9 @@ export const contact = {
   body: "I'm open to conversations on custom software, internal platforms, SaaS products, AI-enabled workflows, DevOps support, and product engineering.",
   links: [
     // Links with a null href stay hidden until a URL is added.
-    { label: "LinkedIn", href: null },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/paulvbernard/" },
     { label: "GitHub", href: "https://github.com/pbernard-vkttt" },
-    { label: "Instagram", href: null },
+    { label: "Instagram", href: "https://www.instagram.com/_pxullll/" },
     // Built from resume/paul-bernard-resume.docx. Export it to PDF after edits.
     { label: "Download resume", href: "/paul-bernard-resume.pdf" },
   ] as { label: string; href: string | null }[],

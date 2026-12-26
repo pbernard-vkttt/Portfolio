@@ -2,6 +2,8 @@
 import { Image } from "astro:assets";
 import { hero, site } from "../data/site";
 import portrait from "../assets/portrait.jpg";
+
+const [before, after] = hero.headline.split(hero.highlight);
 ---
 
 <section
@@ -11,7 +13,7 @@ import portrait from "../assets/portrait.jpg";
     <h1
       class="max-w-[20ch] text-[clamp(2.125rem,5.2vw,3.625rem)] leading-[1.08] font-semibold tracking-[-0.03em]"
     >
-      {hero.headline}
+      {before}<span class="text-accent">{hero.highlight}</span>{after}
     </h1>
     <p class="mt-6 max-w-[34rem] text-lg text-muted">{hero.copy}</p>
     <div class="mt-8 flex flex-wrap gap-3">

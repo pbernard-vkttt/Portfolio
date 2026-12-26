@@ -28,10 +28,11 @@ There is no test suite or linter configured. Verify changes by building and view
 ## Design
 
 - The idea: show how the work flows. Each main project has a one-line `flow` in `site.ts`, the real path through that system. Everything else stays quiet.
-- The accent is only for actions, links and the arrows in a flow. No gradients, glows, glass or chips.
+- The accent is only for actions, links, the arrows in a flow and the headline highlight. No gradients, glows, glass or chips.
 - Group with space, then a hairline. Avoid cards.
 - Mono type is only for technology names and flows.
-- Keep project descriptions to two short sentences.
+- Keep project descriptions to three short sentences at most.
+- Engineering strengths describe what an employer gains, without naming technologies.
 
 ## Conventions / gotchas
 

@@ -40,7 +40,7 @@ const { company, partners } = work;
                 )}
               </div>
 
-              <p class="mt-5 max-w-[38rem]">{project.description}</p>
+              <p class="mt-5 max-w-[42rem]">{project.description}</p>
 
               {project.flow && (
                 <ol
@@ -79,6 +79,14 @@ const { company, partners } = work;
               </div>
               <p class="mt-4 text-muted">{project.description}</p>
               <p class="tech mt-3">{project.stack.join(", ")}</p>
+              {project.url && (
+                <a
+                  href={project.url}
+                  class="link mt-3 inline-flex min-h-6 items-center text-[0.9375rem]"
+                >
+                  {new URL(project.url).hostname}
+                </a>
+              )}
             </article>
           ))
         }
