@@ -81,7 +81,7 @@
     letter-spacing: -0.02em;
   }
 
-  /* Heading on the left, content on the right, on every section. */
+  /* Heading on the left, content on the right. Stack skips it: six columns need the full width. */
   .split {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
