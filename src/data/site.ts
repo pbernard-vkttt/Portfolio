@@ -5,9 +5,9 @@
 
 export const site = {
   name: "Paul Bernard",
-  title: "Paul Bernard | Full-stack and DevOps engineer",
+  title: "Paul Bernard | Full-stack, DevOps and AI engineer",
   description:
-    "Paul Bernard is a full-stack and DevOps engineer in Trinidad & Tobago, and the founder of Vulkan Technologies, the company behind Konvelo and IslandKit.",
+    "Paul Bernard is a full-stack, DevOps and AI engineer in Trinidad & Tobago, and the founder of Vulkan Technologies, the company behind Konvelo and IslandKit.",
   location: "Trinidad & Tobago",
   email: "info@pbernard.dev",
 } as const;
@@ -25,7 +25,7 @@ export const hero = {
   /** The part of the headline shown in the accent colour. */
   highlight: "business workflows",
   headline: "I build production-ready software systems for real business workflows.",
-  copy: "Full-stack and DevOps engineer in Trinidad & Tobago. Founder of Vulkan Technologies, the company behind Konvelo and IslandKit.",
+  copy: "Full-stack, DevOps and AI engineer in Trinidad & Tobago. Founder of Vulkan Technologies, the company behind Konvelo and IslandKit.",
   primaryCta: { label: "See my work", href: "#work" },
   secondaryCta: { label: "Email me", href: `mailto:${site.email}` },
 } as const;
@@ -35,7 +35,8 @@ export const about = {
   body: [
     "I'm a DevOps engineer and software developer in Trinidad & Tobago, with 7+ years of experience designing, automating and operating production systems across retail, distribution, IoT and SaaS.",
     "I've led and contributed to projects that bring hardware, software, cloud and data together. One is a hardware integration platform built on RFID technology. I designed and built both the hardware and the software, and integrated them into one system the business can monitor and manage. Another is a modular fuel and retail management system covering retail, wholesale, delivery, compliance and stakeholder management.",
-    "I'm most effective where DevOps, software, automation and data meet, on systems that need to be reliable and built around how a business really operates.",
+    "AI is part of what I build and how I work. I develop AI agents and LLM features that answer customers, summarize information and take on routine tasks. I also use AI-assisted development to deliver faster, while staying responsible for the design and quality.",
+    "I'm most effective where DevOps, software, AI, automation and data meet, on systems that need to be reliable and built around how a business really operates.",
   ],
 } as const;
 
@@ -82,6 +83,7 @@ export const work = {
           "PostgreSQL",
           "Redis",
           "RabbitMQ",
+          "LLMs",
           "Docker",
         ],
       },
@@ -93,7 +95,7 @@ export const work = {
         description:
           "A digital publisher for the Caribbean. It helps people with everyday questions about money, careers, business, education and travel, through free guides written for the islands they apply to.",
         flow: ["Research", "Write", "Edit", "Publish"],
-        stack: ["Spring Boot", "Angular SSR", "PostgreSQL", "Redis", "Docker"],
+        stack: ["Spring Boot", "Angular SSR", "PostgreSQL", "Redis", "AI agents", "Docker"],
       },
     ] as Project[],
   },
@@ -138,8 +140,8 @@ export const strengths = {
       body: "I take software from development to production, keep it available, and find and fix problems when they come up.",
     },
     {
-      title: "AI and automation",
-      body: "I find the repetitive work that slows a team down and automate it, while people keep control of the decisions.",
+      title: "AI engineering and automation",
+      body: "I build AI agents and assistants that take repetitive work off a team, while people keep control of the decisions.",
     },
     {
       title: "Business systems",
@@ -147,7 +149,7 @@ export const strengths = {
     },
     {
       title: "Product thinking",
-      body: "I take an idea from first plan to working product, and put the effort where customers and the business need it most.",
+      body: "I take an idea from first plan to working product, and use AI-assisted development to get it in front of customers sooner.",
     },
   ],
 } as const;
@@ -171,7 +173,7 @@ export const experience = {
         {
           title: "Founder and engineer",
           period: "Jun 2019 to present",
-          body: "I help businesses replace manual work and disconnected tools with software that fits how they operate. I work with clients from the first conversation through design, delivery and support, and lead the company's own products.",
+          body: "I help businesses replace manual work and disconnected tools with software and AI that fit how they operate. I work with clients from the first conversation through design, delivery and support, and lead the company's own products.",
         },
       ],
     },
@@ -226,6 +228,10 @@ export const experience = {
       body: "Dispatch, delivery, invoicing, reconciliation and inventory.",
     },
     {
+      title: "AI and agents",
+      body: "LLM integrations, customer-facing AI assistants, agents and AI-assisted development.",
+    },
+    {
       title: "Data and automation",
       body: "Azure Data Factory pipelines, Power Apps, Power Automate and Power BI.",
     },
@@ -249,7 +255,6 @@ export const stack = {
         "PostgreSQL",
         "Redis",
         "RabbitMQ",
-        "AI and MCP",
       ],
     },
     { name: "Frontend", items: ["TypeScript", "Angular", "Astro.js", "HTML", "CSS", "Flutter", "Dart"] },
@@ -267,9 +272,10 @@ export const stack = {
         "GitHub",
       ],
     },
+    { name: "AI", items: ["LLM APIs", "AI agents", "MCP", "RAG"] },
     {
       name: "Platforms",
-      items: ["WhatsApp Business", "Firebase", "Google Play", "Odoo", "Power BI", "LLM APIs"],
+      items: ["WhatsApp Business", "Firebase", "Google Play", "Odoo", "Power BI"],
     },
   ],
 } as const;
