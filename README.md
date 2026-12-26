@@ -23,6 +23,7 @@ npm run preview    # preview the production build
 **All copy, links, projects, tags, and the tech stack live in [`src/data/site.ts`](src/data/site.ts).** Edit that one file — components read from it. No component changes needed for routine content updates.
 
 - **Images** — replace files in `src/assets/` (portrait) and `src/assets/logos/` (brand logos). Keep filenames or update the imports in `Hero.astro` / `Logo.astro`.
+- **Resume** — edit `resume/paul-bernard-resume.docx` and export it to `public/paul-bernard-resume.pdf`. The contact section links to it.
 - **Theme** — colors and fonts are CSS variables under `@theme` in `src/styles/global.css`.
 - **Production domain** — set `site` in `astro.config.mjs` (drives canonical + Open Graph URLs).
 
@@ -33,7 +34,7 @@ src/
   data/site.ts          # ← single source of truth for all content
   styles/global.css     # design tokens (@theme) + reusable component classes
   layouts/Layout.astro  # <head>, SEO/OG meta, fonts
-  components/            # Nav, Hero, Work, Logo, Experience, Stack, Contact
+  components/            # Nav, Hero, About, Work, Logo, Strengths, Experience, Stack, Contact
   pages/index.astro      # composes the sections
   assets/                # portrait + logos (build-time optimized)
 public/                  # favicon, static passthrough

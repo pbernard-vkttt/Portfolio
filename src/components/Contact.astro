@@ -8,16 +8,20 @@ const links = contact.links.filter((link) => link.href);
   <div class="container-x">
     <h2
       id="contact-title"
-      class="text-[clamp(2rem,4.6vw,3.25rem)] leading-[1.08] font-semibold tracking-[-0.025em]"
+      class="max-w-[20ch] text-[clamp(2rem,4.6vw,3.25rem)] leading-[1.08] font-semibold tracking-[-0.025em]"
     >
       {contact.heading}
     </h2>
-    <p class="mt-4 text-lg text-muted">{contact.body}</p>
+    <p class="mt-5 max-w-[42rem] text-lg text-muted">{contact.body}</p>
     <div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
       <a href={`mailto:${site.email}`} class="btn btn-primary">{site.email}</a>
       {
         links.map((link) => (
-          <a href={link.href} class="link">
+          <a
+            href={link.href}
+            class="link"
+            download={link.href?.endsWith(".pdf") || undefined}
+          >
             {link.label}
           </a>
         ))

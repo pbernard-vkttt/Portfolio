@@ -13,7 +13,7 @@ import { site, nav } from "../data/site";
         nav.map((item) => (
           <li
             class:list={[
-              ["Experience", "Stack"].includes(item.label) && "hidden sm:block",
+              !["Work", "Contact"].includes(item.label) && "hidden md:block",
             ]}
           >
             <a

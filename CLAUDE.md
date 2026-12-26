@@ -20,7 +20,7 @@ There is no test suite or linter configured. Verify changes by building and view
 ## Architecture
 
 - **Content is decoupled from presentation.** All copy, links, projects, tags, and the tech stack live in `src/data/site.ts` as typed `const` objects. Components import from it and render — so routine content edits touch only that one file, never the components.
-- **Pages compose components.** `src/pages/index.astro` is the single page; it stacks `Hero`, `Work`, `Experience`, `Stack` and `Contact` inside `src/layouts/Layout.astro`. `Logo.astro` renders a project logo on a small tile.
+- **Pages compose components.** `src/pages/index.astro` is the single page; it stacks `Hero`, `About`, `Work`, `Strengths`, `Experience`, `Stack` and `Contact` inside `src/layouts/Layout.astro`. `Logo.astro` renders a project logo on a small tile.
 - **Design tokens live in `src/styles/global.css`** under Tailwind v4's `@theme` block. Neutrals carry a trace of violet and there is one accent. Reusable `@layer components` classes (`.section`, `.split`, `.btn`, `.link`, `.tech`) build on them. Re-theme by editing tokens, not individual components.
 - **Images go through `astro:assets`.** Source files in `src/assets/` (portrait) and `src/assets/logos/` are rendered with `<Image>`. Logo keys in `site.ts` map to imports in `Logo.astro`.
 - **Fonts are self-hosted** through Fontsource (Mona Sans, JetBrains Mono), imported in `Layout.astro`.
