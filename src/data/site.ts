@@ -233,7 +233,7 @@ export const experience = {
     },
     {
       title: "Data and automation",
-      body: "Azure Data Factory pipelines, Power Apps, Power Automate and Power BI.",
+      body: "Azure Data Factory pipelines, Python scripts, Power Apps, Power Automate and Power BI.",
     },
     {
       title: "Infrastructure",
