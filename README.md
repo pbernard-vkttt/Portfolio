@@ -4,7 +4,7 @@ A premium, fast, content-driven developer portfolio. Built with **Astro 5** + **
 
 ## Why this stack
 
-- **Astro** — content-first, ships pure HTML/CSS by default (one tiny scroll-reveal script). Fast, future-proof, component-based.
+- **Astro** — content-first, ships pure HTML/CSS by default. Fast, future-proof, component-based.
 - **Tailwind CSS v4** — design tokens live in one file (`src/styles/global.css`), so re-theming is trivial.
 - **Static output + nginx** — no runtime to manage, tiny image, the most reliable Dokploy deployment path.
 - **Optimized images** — `astro:assets` converts the source portrait/logos to responsive WebP at build time.
@@ -22,8 +22,9 @@ npm run preview    # preview the production build
 
 **All copy, links, projects, tags, and the tech stack live in [`src/data/site.ts`](src/data/site.ts).** Edit that one file — components read from it. No component changes needed for routine content updates.
 
-- **Images** — replace files in `src/assets/` (portrait) and `src/assets/logos/` (brand logos). Keep filenames or update the imports in `Hero.astro` / `Work.astro`.
-- **Theme** — brand colors, fonts, radii, and shadows are CSS variables under `@theme` in `src/styles/global.css`.
+- **Images** — replace files in `src/assets/` (portrait) and `src/assets/logos/` (brand logos). Keep filenames or update the imports in `Hero.astro` / `Logo.astro`.
+- **Resume** — edit `resume/paul-bernard-resume.docx` and export it to `public/paul-bernard-resume.pdf`. The contact section links to it.
+- **Theme** — colors and fonts are CSS variables under `@theme` in `src/styles/global.css`.
 - **Production domain** — set `site` in `astro.config.mjs` (drives canonical + Open Graph URLs).
 
 ## Project structure
@@ -32,9 +33,8 @@ npm run preview    # preview the production build
 src/
   data/site.ts          # ← single source of truth for all content
   styles/global.css     # design tokens (@theme) + reusable component classes
-  layouts/Layout.astro  # <head>, SEO/OG meta, fonts, scroll-reveal script
-  components/            # Nav, Hero, About, Work, Experience, Capabilities,
-                         #   Stack, Timeline, Contact, SectionHead
+  layouts/Layout.astro  # <head>, SEO/OG meta, fonts
+  components/            # Nav, Hero, About, Work, Logo, Strengths, Experience, Stack, Contact
   pages/index.astro      # composes the sections
   assets/                # portrait + logos (build-time optimized)
 public/                  # favicon, static passthrough

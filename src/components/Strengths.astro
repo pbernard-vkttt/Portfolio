@@ -1,0 +1,21 @@
+---
+import { strengths } from "../data/site";
+---
+
+<section id="strengths" class="section" aria-labelledby="strengths-title">
+  <div class="container-x">
+    <h2 id="strengths-title" class="section-title">{strengths.heading}</h2>
+    <dl
+      class="mt-10 grid grid-cols-1 gap-x-12 gap-y-9 sm:grid-cols-2 lg:grid-cols-3"
+    >
+      {
+        strengths.items.map((item) => (
+          <div>
+            <dt class="text-lg font-semibold">{item.title}</dt>
+            <dd class="mt-2 text-muted">{item.body}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>
