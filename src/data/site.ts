@@ -338,7 +338,7 @@ export const contact = {
   links: [
     // Links with a null href stay hidden until a URL is added.
     { label: "LinkedIn", href: "https://www.linkedin.com/in/paulvbernard/" },
-    { label: "GitHub", href: "https://github.com/pbernard-vkttt" },
+    { label: "GitHub", href: "https://github.com/pbernardtt" },
     { label: "Instagram", href: "https://www.instagram.com/_pxullll/" },
     // Built from resume/paul-bernard-resume.docx. Export it to PDF after edits.
     { label: "Download resume", href: "/paul-bernard-resume.pdf" },
