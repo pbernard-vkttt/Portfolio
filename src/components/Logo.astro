@@ -1,0 +1,40 @@
+---
+import { Image } from "astro:assets";
+import type { LogoKey } from "../data/site";
+import konvelo from "../assets/logos/konvelo.png";
+import vulkan from "../assets/logos/vulkan.png";
+import islandkit from "../assets/logos/islandkit.svg";
+import concorde from "../assets/logos/concorde.png";
+import appdoctor from "../assets/logos/appdoctor.png";
+
+interface Props {
+  name: LogoKey;
+  fill?: boolean;
+}
+
+// Decorative image: the name is always written beside it.
+const { name, fill = false } = Astro.props;
+const logos: Record<LogoKey, ImageMetadata> = {
+  konvelo,
+  vulkan,
+  islandkit,
+  concorde,
+  appdoctor,
+};
+---
+
+
+<span
+  class:list={[
+    "grid size-10 shrink-0 place-items-center overflow-hidden rounded-md",
+    fill ? "bg-raised" : "bg-white p-1.5",
+  ]}
+>
+  <Image
+    src={logos[name]}
+    alt=""
+    width={80}
+    height={80}
+    class:list={["size-full", fill ? "object-cover" : "object-contain"]}
+  />
+</span>

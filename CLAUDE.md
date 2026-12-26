@@ -20,14 +20,22 @@ There is no test suite or linter configured. Verify changes by building and view
 ## Architecture
 
 - **Content is decoupled from presentation.** All copy, links, projects, tags, and the tech stack live in `src/data/site.ts` as typed `const` objects. Components import from it and render — so routine content edits touch only that one file, never the components.
-- **Pages compose components.** `src/pages/index.astro` is the single page; it stacks section components (`Hero`, `About`, `Work`, `Experience`, `Capabilities`, `Stack`, `Timeline`, `Contact`) inside `src/layouts/Layout.astro`. `SectionHead.astro` is a shared label/heading/lead block.
-- **Design tokens live in `src/styles/global.css`** under Tailwind v4's `@theme` block. The palette is a deep-purple-and-black theme: base `--color-bg`/`--color-bg-soft` plus three accent roles `--color-violet` (primary) → `--color-fuchsia` (secondary) → `--color-lavender` (light), consumed via utilities like `text-violet`, `from-violet to-fuchsia`, `bg-lavender/10`. Reusable `@layer components` classes (`.surface`, `.btn`, `.chip`, `.gradient-text`, `.container-x`, `.section`) build on them. Re-theme by editing tokens, not individual components. A few ambient washes use literal `rgba()` in component inline styles (Hero, Contact) — keep those in sync if you change the accents.
-- **Images go through `astro:assets`.** Source files in `src/assets/` (portrait) and `src/assets/logos/` (Konvelo, Vulkan, ConcordeApp) are imported and rendered with `<Image>`, which emits responsive optimized WebP at build time. Logo keys in `site.ts` (`konvelo`/`vulkan`/`concorde`) map to imports in `Work.astro`.
+- **Pages compose components.** `src/pages/index.astro` is the single page; it stacks `Hero`, `Work`, `Experience`, `Stack` and `Contact` inside `src/layouts/Layout.astro`. `Logo.astro` renders a project logo on a small tile.
+- **Design tokens live in `src/styles/global.css`** under Tailwind v4's `@theme` block. Neutrals carry a trace of violet and there is one accent. Reusable `@layer components` classes (`.section`, `.split`, `.btn`, `.link`, `.tech`) build on them. Re-theme by editing tokens, not individual components.
+- **Images go through `astro:assets`.** Source files in `src/assets/` (portrait) and `src/assets/logos/` are rendered with `<Image>`. Logo keys in `site.ts` map to imports in `Logo.astro`.
+- **Fonts are self-hosted** through Fontsource (Mona Sans, JetBrains Mono), imported in `Layout.astro`.
+
+## Design
+
+- The idea: show how the work flows. Each main project has a one-line `flow` in `site.ts`, the real path through that system. Everything else stays quiet.
+- The accent is only for actions, links and the arrows in a flow. No gradients, glows, glass or chips.
+- Group with space, then a hairline. Avoid cards.
+- Mono type is only for technology names and flows.
+- Keep project descriptions to two short sentences.
 
 ## Conventions / gotchas
 
-- **Responsive grids must declare an explicit base column** (e.g. `grid-cols-1 md:grid-cols-3`). A bare `grid` with only a `sm:`/`lg:` column definition falls back to an implicit auto-sized column that can overflow the container on mobile. `html, body { overflow-x: hidden }` in `global.css` is a backstop, not a substitute.
-- **Scroll-reveal**: elements with `data-reveal` fade in via the IntersectionObserver script in `Layout.astro` (respects `prefers-reduced-motion`). Add the attribute to opt a block in.
+- **Responsive grids must declare an explicit base column** (e.g. `grid-cols-1 md:grid-cols-3`). A bare `grid` with only a `sm:`/`lg:` column definition falls back to an implicit auto-sized column that can overflow the container on mobile. `html, body { overflow-x: clip }` in `global.css` is a backstop, not a substitute.
 - Set the production domain in `astro.config.mjs` (`site:`) — it drives canonical and Open Graph URLs.
 
 ## Deployment (Dokploy)

@@ -2,25 +2,26 @@
 import Layout from "../layouts/Layout.astro";
 import Nav from "../components/Nav.astro";
 import Hero from "../components/Hero.astro";
-import About from "../components/About.astro";
 import Work from "../components/Work.astro";
 import Experience from "../components/Experience.astro";
-import Capabilities from "../components/Capabilities.astro";
 import Stack from "../components/Stack.astro";
-import Timeline from "../components/Timeline.astro";
 import Contact from "../components/Contact.astro";
+import { site } from "../data/site";
 ---
 
 <Layout>
   <Nav />
-  <main>
+  <main id="main">
     <Hero />
-    <About />
     <Work />
     <Experience />
-    <Capabilities />
     <Stack />
-    <Timeline />
     <Contact />
   </main>
+  <footer class="border-t border-line py-8 text-[0.9375rem] text-muted">
+    <div class="container-x flex flex-wrap justify-between gap-x-6 gap-y-1">
+      <span>© {new Date().getFullYear()} {site.name}</span>
+      <span>{site.location}</span>
+    </div>
+  </footer>
 </Layout>

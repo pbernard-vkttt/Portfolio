@@ -11,6 +11,8 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@fontsource-variable/jetbrains-mono": "^6.0.0",
+    "@fontsource-variable/mona-sans": "^6.0.0",
     "astro": "^5.16.0"
   },
   "devDependencies": {

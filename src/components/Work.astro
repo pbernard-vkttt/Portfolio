@@ -1,112 +1,88 @@
 ---
-import { Image } from "astro:assets";
-import SectionHead from "./SectionHead.astro";
-import { featuredWork, type LogoKey } from "../data/site";
-import konvelo from "../assets/logos/konvelo.png";
-import vulkan from "../assets/logos/vulkan.png";
-import concorde from "../assets/logos/concorde.png";
-import appdoctor from "../assets/logos/appdoctor.png";
+import Logo from "./Logo.astro";
+import { work } from "../data/site";
 
-const logos: Record<LogoKey, ImageMetadata> = {
-  konvelo,
-  vulkan,
-  concorde,
-  appdoctor,
-};
+const { company, partners } = work;
 ---
 
-<section id="work" class="section bg-bg-soft/40">
+<section id="work" class="section" aria-labelledby="work-title">
   <div class="container-x">
-    <SectionHead
-      label={featuredWork.label}
-      heading={featuredWork.heading}
-      lead={featuredWork.lead}
-    />
+    <h2 id="work-title" class="section-title">{work.heading}</h2>
 
-    <div class="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-2">
-      {
-        featuredWork.projects.map((item) => (
-          <article
-            class:list={[
-              "surface surface-hover flex h-full flex-col p-7 sm:p-8",
-              item.title === "Konvelo" ? "lg:col-span-2" : "",
-            ]}
-            data-reveal
-          >
-            <div class="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
-              <div class="flex items-center gap-4">
-                <div
-                  class:list={[
-                    "grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-2xl border border-line",
-                    item.logoFill ? "bg-card p-0" : "bg-white/95 p-2.5",
-                  ]}
+    <div class="split mt-10">
+      <div>
+        <Logo name={company.logo} />
+        <h3 class="mt-4 text-lg font-semibold">{company.title}</h3>
+        <p class="mt-1 max-w-[30rem] text-muted">{company.description}</p>
+      </div>
+
+      <div class="divide-y divide-line">
+        {
+          company.projects.map((project) => (
+            <article class="py-10 first:pt-0 last:pb-0">
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+                <Logo name={project.logo} fill={project.logoFill} />
+                <h4 class="text-2xl font-semibold tracking-[-0.015em]">
+                  {project.title}
+                </h4>
+                {project.status && (
+                  <span class="text-[0.9375rem] text-muted">
+                    {project.status}
+                  </span>
+                )}
+                {project.url && (
+                  <a
+                    href={project.url}
+                    class="link inline-flex min-h-6 items-center text-[0.9375rem] sm:ml-auto"
+                  >
+                    {new URL(project.url).hostname}
+                  </a>
+                )}
+              </div>
+
+              <p class="mt-5 max-w-[38rem]">{project.description}</p>
+
+              {project.flow && (
+                <ol
+                  class="mt-6 flex flex-wrap gap-y-1 rounded-md bg-raised px-4 py-3 font-mono text-[0.8125rem] leading-6"
+                  aria-label={`How ${project.title} works`}
                 >
-                  <Image
-                    src={logos[item.logo]}
-                    alt={`${item.title} logo`}
-                    width={56}
-                    height={56}
-                    class:list={[
-                      "h-full w-full",
-                      item.logoFill ? "object-cover" : "object-contain",
-                    ]}
-                  />
-                </div>
-                <div>
-                  <p class="label">{item.type}</p>
-                  <h3 class="mt-1 text-2xl font-bold">{item.title}</h3>
-                </div>
-              </div>
-              <span class="chip w-fit shrink-0">{item.status}</span>
-            </div>
+                  {project.flow.map((step, i) => (
+                    <li class="flex whitespace-nowrap">
+                      <span>{step}</span>
+                      {i < project.flow!.length - 1 && (
+                        <span class="mx-2.5 text-accent" aria-hidden="true">
+                          →
+                        </span>
+                      )}
+                    </li>
+                  ))}
+                </ol>
+              )}
 
-            <p class="mt-5 text-muted">{item.description}</p>
+              <p class="tech mt-4">{project.stack.join(", ")}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
 
-            <div class="mt-6 grid gap-5 border-t border-line pt-6 lg:grid-cols-[0.85fr_1.15fr]">
-              <div>
-                <h4 class="text-xs font-bold uppercase tracking-widest text-muted">
-                  My role
-                </h4>
-                <p class="mt-2 text-sm font-semibold text-text">{item.role}</p>
+    <div class="split mt-16 border-t border-line pt-10">
+      <h3 class="text-lg font-semibold">{partners.title}</h3>
+      <div class="grid grid-cols-1 gap-10 sm:grid-cols-2">
+        {
+          partners.projects.map((project) => (
+            <article>
+              <div class="flex items-center gap-3">
+                <Logo name={project.logo} fill={project.logoFill} />
+                <h4 class="text-lg font-semibold">{project.title}</h4>
               </div>
-              <div>
-                <h4 class="text-xs font-bold uppercase tracking-widest text-muted">
-                  What I built / contributed
-                </h4>
-                <ul class="mt-2 grid gap-2 text-sm text-muted sm:grid-cols-2">
-                  {
-                    item.built.map((contribution) => (
-                      <li class="flex gap-2">
-                        <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-violet" />
-                        <span>{contribution}</span>
-                      </li>
-                    ))
-                  }
-                </ul>
-              </div>
-            </div>
-
-            <div class="mt-6 grid gap-5 border-t border-line pt-6 lg:grid-cols-2">
-              <div>
-                <h4 class="text-xs font-bold uppercase tracking-widest text-muted">
-                  Stack
-                </h4>
-                <div class="mt-3 flex flex-wrap gap-2">
-                  {item.stack.map((tech) => <span class="chip">{tech}</span>)}
-                </div>
-              </div>
-              <div>
-                <h4 class="text-xs font-bold uppercase tracking-widest text-muted">
-                  Tags
-                </h4>
-                <div class="mt-3 flex flex-wrap gap-2">
-                  {item.tags.map((tag) => <span class="chip">{tag}</span>)}
-                </div>
-              </div>
-            </div>
-          </article>
-        ))
-      }
+              <p class="mt-4 text-muted">{project.description}</p>
+              <p class="tech mt-3">{project.stack.join(", ")}</p>
+            </article>
+          ))
+        }
+      </div>
     </div>
   </div>
 </section>
