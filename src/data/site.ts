@@ -262,6 +262,7 @@ export const stack = {
       name: "Backend",
       items: [
         "Spring Boot",
+        "Node.js",
         "Django",
         "Flask",
         "PostgreSQL",
@@ -274,6 +275,7 @@ export const stack = {
       name: "Frontend",
       items: [
         "Angular",
+        "React",
         "Astro.js",
         "Flutter",
         "Tailwind CSS",
