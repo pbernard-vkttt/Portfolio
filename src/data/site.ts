@@ -9,7 +9,7 @@ export const site = {
   description:
     "Paul Bernard is a full-stack, DevOps and AI engineer in Trinidad & Tobago, and the founder of Vulkan Technologies, the company behind Konvelo and IslandKit.",
   location: "Trinidad & Tobago",
-  email: "info@pbernard.dev",
+  email: "hello@pbernard.dev",
 } as const;
 
 export const nav = [
