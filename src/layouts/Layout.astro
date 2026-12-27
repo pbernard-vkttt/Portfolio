@@ -2,15 +2,56 @@
 import "@fontsource-variable/mona-sans";
 import "@fontsource-variable/jetbrains-mono";
 import "../styles/global.css";
-import { site } from "../data/site";
+import { getImage } from "astro:assets";
+import { site, contact, work } from "../data/site";
+import portrait from "../assets/portrait.jpg";
 
 interface Props {
   title?: string;
   description?: string;
+  /** Keeps the page out of search engines. */
+  noindex?: boolean;
 }
 
-const { title = site.title, description = site.description } = Astro.props;
+const {
+  title = site.title,
+  description = site.description,
+  noindex = false,
+} = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
+const home = new URL("/", Astro.site ?? Astro.url).href;
+const socialCard = new URL("/social-card.jpg", home).href;
+const photo = await getImage({ src: portrait, width: 800, format: "jpg" });
+
+// Tells search engines that the page is about Paul, and which profiles are his.
+const person = {
+  "@type": "Person",
+  "@id": `${home}#paul`,
+  name: site.name,
+  url: home,
+  image: new URL(photo.src, home).href,
+  jobTitle: "Full-stack, DevOps and AI engineer",
+  description: site.description,
+  homeLocation: { "@type": "Country", name: site.location },
+  worksFor: { "@type": "Organization", name: work.company.title },
+  sameAs: contact.links
+    .map((link) => link.href)
+    .filter((href) => href?.startsWith("https://")),
+};
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebSite", "@id": `${home}#site`, name: site.name, url: home },
+    {
+      "@type": "ProfilePage",
+      "@id": `${home}#page`,
+      url: home,
+      name: site.title,
+      isPartOf: { "@id": `${home}#site` },
+      mainEntity: person,
+    },
+  ],
+};
 ---
 
 <!doctype html>
@@ -18,12 +59,21 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" sizes="any" />
+    <link rel="icon" type="image/png" href="/favicon-192.png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="generator" content={Astro.generator} />
 
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {
+      noindex ? (
+        <meta name="robots" content="noindex" />
+      ) : (
+        <link rel="canonical" href={canonical} />
+      )
+    }
     <meta name="theme-color" content="#100d18" />
 
     <!-- Open Graph / social -->
@@ -31,9 +81,25 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:image" content={socialCard} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${site.name}, full-stack, DevOps and AI engineer`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={socialCard} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+
+    {
+      !noindex && (
+        <script
+          is:inline
+          type="application/ld+json"
+          set:html={JSON.stringify(structuredData)}
+        />
+      )
+    }
   </head>
   <body id="top">
     <a
