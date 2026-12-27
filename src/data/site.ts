@@ -5,7 +5,7 @@
 
 export const site = {
   name: "Paul Bernard",
-  title: "Paul Bernard | Full-stack, DevOps and AI engineer",
+  title: "Paul Bernard | Full-stack, DevOps & AI engineer in Trinidad",
   description:
     "Paul Bernard is a full-stack, DevOps and AI engineer in Trinidad & Tobago, and the founder of Vulkan Technologies, the company behind Konvelo and IslandKit.",
   location: "Trinidad & Tobago",

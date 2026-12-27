@@ -25,7 +25,7 @@ npm run preview    # preview the production build
 - **Images** — replace files in `src/assets/` (portrait) and `src/assets/logos/` (brand logos). Keep filenames or update the imports in `Hero.astro` / `Logo.astro`.
 - **Resume** — edit `resume/paul-bernard-resume.docx` and export it to `public/paul-bernard-resume.pdf`. The contact section links to it.
 - **Theme** — colors and fonts are CSS variables under `@theme` in `src/styles/global.css`.
-- **Production domain** — set `site` in `astro.config.mjs` (drives canonical + Open Graph URLs).
+- **Production domain** — set `site` in `astro.config.mjs` (drives canonical and Open Graph URLs, `robots.txt` and `sitemap.xml`).
 
 ## Project structure
 
@@ -37,7 +37,7 @@ src/
   components/            # Nav, Hero, About, Work, Logo, Strengths, Experience, Stack, Contact
   pages/index.astro      # composes the sections
   assets/                # portrait + logos (build-time optimized)
-public/                  # favicon, static passthrough
+public/                  # favicons, social card, resume
 Dockerfile               # multi-stage: node build → nginx serve
 nginx.conf               # gzip, caching, security headers
 ```

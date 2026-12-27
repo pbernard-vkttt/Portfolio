@@ -37,7 +37,9 @@ There is no test suite or linter configured. Verify changes by building and view
 ## Conventions / gotchas
 
 - **Responsive grids must declare an explicit base column** (e.g. `grid-cols-1 md:grid-cols-3`). A bare `grid` with only a `sm:`/`lg:` column definition falls back to an implicit auto-sized column that can overflow the container on mobile. `html, body { overflow-x: clip }` in `global.css` is a backstop, not a substitute.
-- Set the production domain in `astro.config.mjs` (`site:`) — it drives canonical and Open Graph URLs.
+- Set the production domain in `astro.config.mjs` (`site:`) — it drives canonical and Open Graph URLs, `robots.txt` and `sitemap.xml`.
+- A new page needs its path added in `src/pages/sitemap.xml.ts`. Structured data about Paul is built in `Layout.astro` from `site.ts`.
+- `public/social-card.jpg` (link previews) is a picture of the headline and photo, so redo it when either changes.
 
 ## Deployment (Dokploy)
 
