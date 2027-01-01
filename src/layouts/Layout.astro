@@ -3,7 +3,7 @@ import "@fontsource-variable/mona-sans";
 import "@fontsource-variable/jetbrains-mono";
 import "../styles/global.css";
 import { getImage } from "astro:assets";
-import { site, contact, work } from "../data/site";
+import { site, contact, visits, work } from "../data/site";
 import portrait from "../assets/portrait.jpg";
 
 interface Props {
@@ -100,6 +100,15 @@ const structuredData = {
         />
       )
     }
+
+    <!-- Counts visits and where they came from in our own Umami. No cookies. Only on the real domain. -->
+    <script
+      is:inline
+      defer
+      src={visits.script}
+      data-website-id={visits.website}
+      data-domains={new URL(home).hostname}
+      data-do-not-track="true"></script>
   </head>
   <body id="top">
     <a

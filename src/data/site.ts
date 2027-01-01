@@ -344,3 +344,9 @@ export const contact = {
     { label: "Download resume", href: "/paul-bernard-resume.pdf" },
   ] as { label: string; href: string | null }[],
 } as const;
+
+/** Where visits are counted. The ID is public and belongs to this site in Umami. */
+export const visits = {
+  script: "https://analytics.vulkantechtt.com/script.js",
+  website: "07671b76-8841-4eb8-8e6f-64602f31542f",
+} as const;
