@@ -89,10 +89,10 @@ export const work = {
       {
         title: "IslandKit",
         logo: "islandkit",
-        status: "Launching soon",
-        // Add url: "https://islandkit.blog" when the site opens.
+        status: "Live",
+        url: "https://islandkit.blog",
         description:
-          "A digital publisher for the Caribbean. It helps people with everyday questions about money, careers, business, education and travel, through free guides written for the islands they apply to.",
+          "A digital publisher for the Caribbean. It helps people with everyday questions about money, careers, business, education and travel, through free articles written for the islands they apply to.",
         flow: ["Research", "Write", "Edit", "Publish"],
         stack: ["Spring Boot", "Angular SSR", "PostgreSQL", "Redis", "AI agents", "Docker"],
       },
